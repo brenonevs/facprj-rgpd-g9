@@ -2,6 +2,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; padding: 3rem 1rem; }
 .card { max-width: 860px; margin: auto; padding: clamp(1.5rem, 5vw, 3rem); background: white; border-radius: 18px; box-shadow: 0 12px 40px #173a3820; }
+.card.compact { max-width: 480px; }
+.card.compact .field { margin-top: 1rem; }
 .eyebrow { color: #087c72; letter-spacing: .16em; font-size: .8rem; font-weight: 800; }
 h1 { margin: .25rem 0; font-size: clamp(1.7rem, 4vw, 2.4rem); }
 header > p:last-child { color: #526669; margin-bottom: 2rem; }

@@ -1,6 +1,20 @@
 <?php
 declare(strict_types=1);
 
+function app_config(): array
+{
+    $path = __DIR__ . '/../config/config.php';
+    if (!is_file($path) || !is_readable($path)) {
+        throw new RuntimeException('Private configuration is unavailable');
+    }
+    return require $path;
+}
+
+function app_database(): PDO
+{
+    return db_connection(app_config());
+}
+
 function db_connection(array $config): PDO
 {
     $host = $config['db_host'];

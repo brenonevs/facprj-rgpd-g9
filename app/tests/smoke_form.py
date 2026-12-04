@@ -24,6 +24,18 @@ home = browser.open(base_url + "/")
 page = home.read().decode("utf-8")
 check("candidate form responds", home.status == 200 and "Submit application" in page)
 
+login = browser.open(base_url + "/login.php")
+login_page = login.read().decode("utf-8")
+check("staff login form responds", login.status == 200 and "Staff sign in" in login_page)
+check("staff login uses a CSRF token", 'name="csrf_token"' in login_page)
+
+try:
+    browser.open(urllib.request.Request(base_url + "/login.php", data=b"username=test&password=test"))
+except urllib.error.HTTPError as error:
+    check("login without CSRF is refused", error.code == 403)
+else:
+    check("login without CSRF is refused", False)
+
 try:
     browser.open(urllib.request.Request(base_url + "/submit.php", data=b""))
 except urllib.error.HTTPError as error:

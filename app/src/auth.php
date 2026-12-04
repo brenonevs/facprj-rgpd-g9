@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/database.php';
+require_once __DIR__ . '/logger.php';
+
 function start_app_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
@@ -16,4 +19,47 @@ function start_app_session(): void
     ]);
     ini_set('session.use_strict_mode', '1');
     session_start();
+}
+
+function current_user(): ?array
+{
+    $id = $_SESSION['user_id'] ?? null;
+    if (!is_int($id) || $id < 1) {
+        return null;
+    }
+
+    $statement = app_database()->prepare('SELECT users.id, users.username, users.first_name,
+        users.last_name, roles.name AS role
+        FROM users JOIN roles ON roles.id = users.role_id
+        WHERE users.id = :id AND users.is_active = 1');
+    $statement->execute(['id' => $id]);
+    $user = $statement->fetch();
+    if (!$user) {
+        unset($_SESSION['user_id']);
+        return null;
+    }
+    return $user;
+}
+
+function require_role(string $role): array
+{
+    header('Cache-Control: no-store, private');
+    try {
+        $user = current_user();
+    } catch (Throwable $exception) {
+        error_log('MEDICONNECT authorization failed: ' . $exception->getMessage());
+        http_response_code(503);
+        exit('The service is temporarily unavailable.');
+    }
+    if ($user === null) {
+        audit_event('access_denied', 'page', 'anonymous', 'refused');
+        header('Location: /login.php', true, 303);
+        exit;
+    }
+    if ($user['role'] !== $role) {
+        audit_event('access_denied', 'page', $user['username'], 'refused', (int) $user['id']);
+        http_response_code(403);
+        exit('Access denied.');
+    }
+    return $user;
 }

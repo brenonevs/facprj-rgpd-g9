@@ -29,6 +29,7 @@ function field_value(array $old, string $key): string
       <h1>Submit your application</h1>
       <p>Fields marked with * are required. Use fictitious data during testing.</p>
     </header>
+    <p><a href="/login.php">Staff sign in</a></p>
 
     <?php if ($success): ?>
       <div class="notice success" role="status">Your application was submitted successfully.</div>
