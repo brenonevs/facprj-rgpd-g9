@@ -44,6 +44,7 @@ function current_user(): ?array
 function require_role(string $role): array
 {
     header('Cache-Control: no-store, private');
+    $target = $_SERVER['SCRIPT_NAME'] ?? 'page';
     try {
         $user = current_user();
     } catch (Throwable $exception) {
@@ -52,12 +53,12 @@ function require_role(string $role): array
         exit('The service is temporarily unavailable.');
     }
     if ($user === null) {
-        audit_event('access_denied', 'page', 'anonymous', 'refused');
+        audit_event('access_denied', $target, 'anonymous', 'refused');
         header('Location: /login.php', true, 303);
         exit;
     }
     if ($user['role'] !== $role) {
-        audit_event('access_denied', 'page', $user['username'], 'refused', (int) $user['id']);
+        audit_event('access_denied', $target, $user['username'], 'refused', (int) $user['id']);
         http_response_code(403);
         exit('Access denied.');
     }
