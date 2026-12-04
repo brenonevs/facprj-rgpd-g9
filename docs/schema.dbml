@@ -1,0 +1,46 @@
+Project MEDICONNECT {
+  database_type: 'MySQL'
+  Note: 'GDPR 3A - Secure Recruitment Platform; utf8mb4; application retention: 180 days after submission'
+}
+
+Table roles {
+  id int [pk, increment]
+  name varchar(30) [not null, unique]
+  description varchar(255)
+}
+
+Table users {
+  id int [pk, increment]
+  role_id int [not null]
+  first_name varchar(100) [not null]
+  last_name varchar(100) [not null]
+  username varchar(100) [not null, unique]
+  email varchar(254) [not null, unique]
+  password_hash varchar(255) [not null]
+  is_active boolean [not null, default: true]
+  created_at datetime [not null, default: `CURRENT_TIMESTAMP`]
+  last_login_at datetime
+}
+
+Table applications {
+  id int [pk, increment]
+  first_name varchar(100) [not null]
+  last_name varchar(100) [not null]
+  birth_date date
+  birth_place varchar(150)
+  education_level varchar(150)
+  postal_address text
+  email varchar(254) [not null]
+  social_security_number varchar(32)
+  phone_number varchar(32)
+  cv_storage_key varchar(255) [not null, unique]
+  created_at datetime [not null, default: `CURRENT_TIMESTAMP`]
+  expires_at datetime [not null, note: 'UTC; 180 days after submission; delete application and associated PDF after this time']
+
+  indexes {
+    created_at
+    expires_at
+  }
+}
+
+Ref: users.role_id > roles.id

@@ -1,0 +1,7 @@
+.DS_Store
+.docs/
+__pycache__/
+*.pyc
+app/config/config.php
+app/storage/uploads/*
+!app/storage/uploads/.gitkeep
