@@ -28,4 +28,6 @@ th, td { padding: .7rem; border-bottom: 1px solid #d6e0de; text-align: left; ver
 th { background: #e7f6f1; }
 td { max-width: 230px; overflow-wrap: anywhere; }
 nav { display: flex; gap: 1rem; margin: 1rem 0; }
+.audit-records { padding-left: 1.5rem; max-height: 65vh; overflow: auto; }
+.audit-records li { padding: .5rem; border-bottom: 1px solid #d6e0de; overflow-wrap: anywhere; }
 @media (max-width: 580px) { body { padding: 1rem; } .grid { grid-template-columns: 1fr; } }

@@ -9,6 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Method not allowed.');
 }
 if (!csrf_valid($_POST['csrf_token'] ?? null)) {
+    audit_event('submit_application', 'submission', 'candidate', 'refused');
     header('Content-Type: text/plain; charset=UTF-8');
     http_response_code(403);
     exit('Invalid request. Refresh the form and try again.');
@@ -20,6 +21,7 @@ if ($cvError !== null) {
     $errors['cv'] = $cvError;
 }
 if ($errors) {
+    audit_event('submit_application', 'validation', 'candidate', 'refused');
     $_SESSION['form_errors'] = $errors;
     $_SESSION['form_old'] = $data;
     redirect_home();
@@ -69,6 +71,8 @@ try {
     $params['expires_at'] = $expires;
     $stmt->execute($params);
 
+    audit_event('submit_application', 'application:' . $pdo->lastInsertId(), 'candidate', 'allowed');
+
     $_SESSION['form_success'] = true;
     unset($_SESSION['form_old'], $_SESSION['form_errors']);
 } catch (Throwable $exception) {
@@ -76,6 +80,7 @@ try {
         unlink($storedPath);
     }
     error_log('MEDICONNECT application submission failed: ' . $exception->getMessage());
+    audit_event('submit_application', 'submission', 'candidate', 'refused');
     $_SESSION['form_errors'] = ['_form' => 'Your application could not be submitted right now. Please try again later.'];
     $_SESSION['form_old'] = $data;
 }

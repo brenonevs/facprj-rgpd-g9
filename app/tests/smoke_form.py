@@ -29,7 +29,7 @@ login_page = login.read().decode("utf-8")
 check("staff login form responds", login.status == 200 and "Staff sign in" in login_page)
 check("staff login uses a CSRF token", 'name="csrf_token"' in login_page)
 
-for path in ["/hr/", "/hr/export.php", "/hr/download.php?id=1", "/admin/", "/admin/users.php", "/admin/applications.php"]:
+for path in ["/hr/", "/hr/export.php", "/hr/download.php?id=1", "/admin/", "/admin/users.php", "/admin/applications.php", "/admin/logs.php"]:
     response = browser.open(base_url + path)
     check(f"anonymous access to {path} is refused", response.geturl().endswith("/login.php"))
 
