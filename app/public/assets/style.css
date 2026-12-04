@@ -12,6 +12,7 @@ header > p:last-child { color: #526669; margin-bottom: 2rem; }
 .wide { grid-column: 1 / -1; }
 label { font-weight: 650; }
 input { width: 100%; padding: .8rem .9rem; border: 1px solid #aebfbd; border-radius: 8px; font: inherit; background: white; }
+select { max-width: 100%; padding: .8rem .9rem; border: 1px solid #aebfbd; border-radius: 8px; font: inherit; background: white; }
 input:focus { outline: 2px solid #087c72; outline-offset: 1px; }
 input[aria-invalid="true"] { border-color: #a93636; }
 .field-error { color: #a02b2b; font-size: .9rem; }
