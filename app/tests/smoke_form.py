@@ -29,9 +29,17 @@ login_page = login.read().decode("utf-8")
 check("staff login form responds", login.status == 200 and "Staff sign in" in login_page)
 check("staff login uses a CSRF token", 'name="csrf_token"' in login_page)
 
-for path in ["/hr/", "/hr/export.php", "/hr/download.php?id=1", "/admin/", "/admin/users.php", "/admin/applications.php", "/admin/logs.php"]:
+for path in ["/hr/", "/hr/export.php", "/hr/download.php?id=1"]:
     response = browser.open(base_url + path)
     check(f"anonymous access to {path} is refused", response.geturl().endswith("/login.php"))
+
+for path in ["/admin/", "/admin/users.php", "/admin/applications.php", "/admin/logs.php"]:
+    try:
+        browser.open(base_url + path)
+    except urllib.error.HTTPError as error:
+        check(f"unlisted IP cannot access {path}", error.code == 403)
+    else:
+        check(f"unlisted IP cannot access {path}", False)
 
 try:
     browser.open(urllib.request.Request(base_url + "/login.php", data=b"username=test&password=test"))

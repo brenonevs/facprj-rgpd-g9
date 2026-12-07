@@ -18,6 +18,7 @@ function start_app_session(): void
         'path' => '/',
     ]);
     ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
     session_start();
 }
 
@@ -45,6 +46,20 @@ function require_role(string $role): array
 {
     header('Cache-Control: no-store, private');
     $target = $_SERVER['SCRIPT_NAME'] ?? 'page';
+    if ($role === 'ADMIN') {
+        try {
+            $allowedIps = app_config()['admin_allowed_ips'] ?? [];
+        } catch (Throwable $exception) {
+            error_log('MEDICONNECT administrator IP check failed: ' . $exception->getMessage());
+            http_response_code(503);
+            exit('The service is temporarily unavailable.');
+        }
+        if (!is_array($allowedIps) || !in_array($_SERVER['REMOTE_ADDR'] ?? '', $allowedIps, true)) {
+            audit_event('access_denied', $target, 'ip_restriction', 'refused');
+            http_response_code(403);
+            exit('Access denied.');
+        }
+    }
     try {
         $user = current_user();
     } catch (Throwable $exception) {

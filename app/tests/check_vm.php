@@ -22,8 +22,16 @@ if (!is_file($configPath) || !is_readable($configPath)) {
 }
 $config = require $configPath;
 report_check('180-day retention is configured', ($config['retention_days'] ?? null) === 180);
+$adminIps = $config['admin_allowed_ips'] ?? null;
+report_check('administrator workstation IP is configured',
+    is_array($adminIps) && count($adminIps) > 0
+    && count(array_filter($adminIps, fn ($ip): bool => is_string($ip) && filter_var($ip, FILTER_VALIDATE_IP) !== false)) === count($adminIps));
 report_check('PDO MySQL is available', extension_loaded('pdo_mysql'));
 report_check('fileinfo and mbstring are available', extension_loaded('fileinfo') && extension_loaded('mbstring'));
+$auditPath = $config['audit_log_path'] ?? null;
+report_check('protected audit log is readable by this user',
+    is_string($auditPath) && str_starts_with($auditPath, '/')
+    && is_file($auditPath) && is_readable($auditPath) && !is_writable($auditPath));
 
 $uploadDir = $config['upload_dir'] ?? null;
 report_check(
@@ -46,6 +54,17 @@ try {
     report_check('application columns match the form', true);
 } catch (Throwable $exception) {
     report_check('application columns match the form', false);
+}
+
+try {
+    $pdo->query('SELECT users.id, users.username, users.password_hash, users.is_active,
+        users.last_login_at, roles.name FROM users JOIN roles ON roles.id = users.role_id LIMIT 0');
+    $roles = $pdo->query("SELECT name FROM roles WHERE name IN ('HR', 'ADMIN')")
+        ->fetchAll(PDO::FETCH_COLUMN);
+    report_check('HR and ADMIN roles and account columns exist',
+        in_array('HR', $roles, true) && in_array('ADMIN', $roles, true));
+} catch (Throwable $exception) {
+    report_check('HR and ADMIN roles and account columns exist', false);
 }
 
 exit($passed ? 0 : 1);

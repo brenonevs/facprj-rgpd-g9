@@ -6,6 +6,9 @@ require_once __DIR__ . '/csrf.php';
 require_once __DIR__ . '/validation.php';
 
 start_app_session();
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('Referrer-Policy: same-origin');
 
 function escape(string $value): string
 {
