@@ -23,6 +23,9 @@ def check(label, passed):
 home = browser.open(base_url + "/")
 page = home.read().decode("utf-8")
 check("candidate form responds", home.status == 200 and "Submit application" in page)
+check("browser hardening headers are set",
+      home.headers.get("X-Content-Type-Options") == "nosniff"
+      and home.headers.get("X-Frame-Options") == "DENY")
 
 login = browser.open(base_url + "/login.php")
 login_page = login.read().decode("utf-8")
@@ -105,5 +108,30 @@ response = browser.open(
 )
 page = response.read().decode("utf-8")
 check("fake PDF is rejected by the server", "The resume must be a valid PDF file." in page)
+
+large_pdf = b"%PDF-1.4\n" + b"0" * (5 * 1024 * 1024)
+oversized_parts = []
+for name, value in {
+    "csrf_token": token_match.group(1),
+    "first_name": "Test",
+    "last_name": "Candidate",
+    "email": "candidate@example.test",
+}.items():
+    oversized_parts.append(
+        f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
+    )
+oversized_parts.append(
+    f'--{boundary}\r\nContent-Disposition: form-data; name="cv"; filename="resume.pdf"\r\n'
+    'Content-Type: application/pdf\r\n\r\n'.encode() + large_pdf + b"\r\n"
+)
+oversized_parts.append(f"--{boundary}--\r\n".encode())
+response = browser.open(
+    urllib.request.Request(
+        base_url + "/submit.php", data=b"".join(oversized_parts),
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+    )
+)
+page = response.read().decode("utf-8")
+check("oversized PDF is rejected by the server", "up to 5 MB" in page)
 
 print("Local form checks completed. Database insertion was not tested.")
