@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Staff sign in | MEDICONNECT</title>
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css?v=2">
 </head>
 <body>
   <main class="card compact">
@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input id="password" name="password" type="password" autocomplete="current-password" required></div>
       <button type="submit">Sign in</button>
     </form>
-    <p><a href="/">Back to application form</a></p>
+    <nav aria-label="Candidate form"><a class="button-link button-link-secondary" href="/">Back to application form</a></nav>
   </main>
 </body>
 </html>

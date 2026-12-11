@@ -19,7 +19,7 @@ function field_value(array $old, string $key): string
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Application | MEDICONNECT</title>
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css?v=2">
   <script defer src="/assets/form.js"></script>
 </head>
 <body>
@@ -29,7 +29,7 @@ function field_value(array $old, string $key): string
       <h1>Submit your application</h1>
       <p>Fields marked with * are required. Use fictitious data during testing.</p>
     </header>
-    <p><a href="/login.php">Staff sign in</a></p>
+    <nav aria-label="Staff access"><a class="button-link button-link-secondary" href="/login.php">Staff sign in</a></nav>
 
     <?php if ($success): ?>
       <div class="notice success" role="status">Your application was submitted successfully.</div>
