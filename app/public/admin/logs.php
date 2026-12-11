@@ -53,10 +53,10 @@ try {
 <!doctype html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Audit logs | MEDICONNECT</title><link rel="stylesheet" href="/assets/style.css"></head>
+  <title>Audit logs | MEDICONNECT</title><link rel="stylesheet" href="/assets/style.css?v=2"></head>
 <body><main class="card dashboard">
   <p class="eyebrow">MEDICONNECT</p><h1>Audit logs</h1>
-  <p><a href="/admin/">Back to administration</a></p>
+  <nav aria-label="Administration"><a class="button-link button-link-secondary" href="/admin/">Back to administration</a></nav>
   <?php if ($error): ?><div class="notice error" role="alert"><?= escape($error) ?></div><?php endif; ?>
   <?php if (!$error && !$records): ?><p>No recent application audit entries were found.</p><?php endif; ?>
   <?php if ($records): ?><ol class="audit-records">

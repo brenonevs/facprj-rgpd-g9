@@ -14,6 +14,7 @@ label { font-weight: 650; }
 input { width: 100%; padding: .8rem .9rem; border: 1px solid #aebfbd; border-radius: 8px; font: inherit; background: white; }
 select { max-width: 100%; padding: .8rem .9rem; border: 1px solid #aebfbd; border-radius: 8px; font: inherit; background: white; }
 input:focus { outline: 2px solid #087c72; outline-offset: 1px; }
+select:focus { outline: 2px solid #087c72; outline-offset: 1px; }
 input[aria-invalid="true"] { border-color: #a93636; }
 .field-error { color: #a02b2b; font-size: .9rem; }
 .notice { padding: .9rem 1rem; border-radius: 8px; margin-bottom: 1.4rem; }
@@ -21,13 +22,41 @@ input[aria-invalid="true"] { border-color: #a93636; }
 .notice.success { background: #e7f6f1; color: #075e50; }
 button { margin-top: 1.8rem; padding: .85rem 1.4rem; border: 0; border-radius: 8px; background: #087c72; color: white; font: inherit; font-weight: 700; cursor: pointer; }
 button:hover { background: #06665e; }
+button:focus-visible, .button-link:focus-visible { outline: 3px solid #087c72; outline-offset: 3px; }
+.button-compact { margin-top: 0; padding: .65rem .85rem; font-size: .88rem; white-space: nowrap; }
+.button-outline { border: 1px solid #a9c5c0; background: white; color: #075e57; }
+.button-outline:hover { background: #e7f6f1; }
+.button-danger { border: 1px solid #d5a5a1; background: #fff8f7; color: #96332e; }
+.button-danger:hover { background: #ffeae7; }
+.button-link { display: inline-flex; align-items: center; justify-content: center; min-height: 2.7rem; padding: .65rem 1rem; border: 1px solid #087c72; border-radius: 8px; background: #087c72; color: white; font-weight: 700; text-align: center; text-decoration: none; }
+.button-link:hover { background: #06665e; border-color: #06665e; }
+.button-link-secondary { background: white; color: #075e57; border-color: #a9c5c0; }
+.button-link-secondary:hover { background: #e7f6f1; border-color: #a9c5c0; }
 .dashboard { max-width: 1200px; }
 .table-scroll { overflow-x: auto; margin: 1.5rem 0; }
 table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 th, td { padding: .7rem; border-bottom: 1px solid #d6e0de; text-align: left; vertical-align: top; }
 th { background: #e7f6f1; }
 td { max-width: 230px; overflow-wrap: anywhere; }
-nav { display: flex; gap: 1rem; margin: 1rem 0; }
+nav { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0; }
+.account-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.account-card { padding: 1.2rem; border: 1px solid #d6e0de; border-radius: 12px; }
+.account-summary { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; }
+.account-summary h3 { margin: 0 0 .25rem; font-size: 1.08rem; }
+.account-username, .account-email { color: #526669; }
+.account-username { font-size: .9rem; font-weight: 400; }
+.account-email { margin: 0; overflow-wrap: anywhere; }
+.account-badges { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.account-badge { padding: .3rem .6rem; border-radius: 999px; background: #e7f6f1; color: #075e57; font-size: .78rem; font-weight: 700; }
+.account-badge.inactive { background: #f0f2f2; color: #526669; }
+.account-self { margin: 1rem 0 0; color: #526669; font-size: .9rem; }
+.account-actions { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1.5fr); gap: .75rem; margin-top: 1rem; }
+.account-action { min-width: 0; margin: 0; padding: .9rem; border: 1px solid #e0ebe8; border-radius: 9px; background: #f7fbfa; }
+.account-action label, .account-action .action-label { display: block; margin-bottom: .6rem; font-size: .84rem; font-weight: 700; }
+.action-controls { display: flex; align-items: center; gap: .55rem; }
+.action-controls input, .action-controls select { flex: 1; min-width: 0; width: 100%; padding: .62rem .7rem; font-size: .9rem; }
+.action-controls button { flex: none; }
 .audit-records { padding-left: 1.5rem; max-height: 65vh; overflow: auto; }
 .audit-records li { padding: .5rem; border-bottom: 1px solid #d6e0de; overflow-wrap: anywhere; }
-@media (max-width: 580px) { body { padding: 1rem; } .grid { grid-template-columns: 1fr; } }
+@media (max-width: 1050px) { .account-actions { grid-template-columns: 1fr; } }
+@media (max-width: 580px) { body { padding: 1rem; } .grid { grid-template-columns: 1fr; } .account-card { padding: 1rem; } .action-controls { flex-wrap: wrap; } .action-controls button { width: 100%; } }

@@ -133,10 +133,10 @@ header('Content-Type: text/html; charset=UTF-8');
 <!doctype html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manage accounts | MEDICONNECT</title><link rel="stylesheet" href="/assets/style.css"></head>
+  <title>Manage accounts | MEDICONNECT</title><link rel="stylesheet" href="/assets/style.css?v=2"></head>
 <body><main class="card dashboard">
   <p class="eyebrow">MEDICONNECT</p><h1>Manage accounts</h1>
-  <p><a href="/admin/">Back to administration</a></p>
+  <nav aria-label="Administration"><a class="button-link button-link-secondary" href="/admin/">Back to administration</a></nav>
   <?php if ($error): ?><div class="notice error" role="alert"><?= escape($error) ?></div><?php endif; ?>
   <?php if ($notice): ?><div class="notice success" role="status"><?= escape($notice) ?></div><?php endif; ?>
   <h2>Create account</h2>
@@ -156,35 +156,61 @@ header('Content-Type: text/html; charset=UTF-8');
     <div class="wide"><button type="submit">Create account</button></div>
   </form>
   <h2>Existing accounts</h2>
-  <div class="table-scroll"><table><thead><tr><th>User</th><th>Email</th><th>Role</th>
-    <th>Status</th><th>Change role</th><th>Reset password</th></tr></thead><tbody>
+  <div class="account-list">
     <?php foreach ($accounts as $account): ?>
-      <tr><td><?= escape($account['first_name'] . ' ' . $account['last_name']) ?>
-          (<?= escape($account['username']) ?>)</td>
-        <td><?= escape($account['email']) ?></td>
-        <td><?= escape($account['role']) ?></td>
+      <article class="account-card">
+        <div class="account-summary">
+          <div>
+            <h3><?= escape($account['first_name'] . ' ' . $account['last_name']) ?>
+              <span class="account-username">(<?= escape($account['username']) ?>)</span></h3>
+            <p class="account-email"><?= escape($account['email']) ?></p>
+          </div>
+          <div class="account-badges">
+            <span class="account-badge"><?= escape($account['role']) ?></span>
+            <span class="account-badge <?= $account['is_active'] ? '' : 'inactive' ?>">
+              <?= $account['is_active'] ? 'Active' : 'Inactive' ?></span>
+          </div>
+        </div>
         <?php if ((int) $account['id'] === (int) $admin['id']): ?>
-          <td colspan="3">Your account</td>
+          <p class="account-self">Your account</p>
         <?php else: ?>
-          <td><form method="post"><input type="hidden" name="csrf_token" value="<?= escape(csrf_token()) ?>">
-            <input type="hidden" name="action" value="status">
-            <input type="hidden" name="id" value="<?= (int) $account['id'] ?>">
-            <input type="hidden" name="is_active" value="<?= $account['is_active'] ? 0 : 1 ?>">
-            <button type="submit"><?= $account['is_active'] ? 'Deactivate' : 'Activate' ?></button></form></td>
-          <td><form method="post"><input type="hidden" name="csrf_token" value="<?= escape(csrf_token()) ?>">
-            <input type="hidden" name="action" value="role">
-            <input type="hidden" name="id" value="<?= (int) $account['id'] ?>">
-            <select name="role" aria-label="Role for <?= escape($account['username']) ?>">
-              <option value="HR" <?= $account['role'] === 'HR' ? 'selected' : '' ?>>HR</option>
-              <option value="ADMIN" <?= $account['role'] === 'ADMIN' ? 'selected' : '' ?>>Administrator</option></select>
-            <button type="submit">Save role</button></form></td>
-          <td><form method="post"><input type="hidden" name="csrf_token" value="<?= escape(csrf_token()) ?>">
-            <input type="hidden" name="action" value="password">
-            <input type="hidden" name="id" value="<?= (int) $account['id'] ?>">
-            <input name="password" type="password" minlength="12" autocomplete="new-password"
-              aria-label="New password for <?= escape($account['username']) ?>" required>
-            <button type="submit">Reset password</button></form></td>
-        <?php endif; ?></tr>
+          <div class="account-actions">
+            <form method="post" class="account-action">
+              <span class="action-label">Account status</span>
+              <input type="hidden" name="csrf_token" value="<?= escape(csrf_token()) ?>">
+              <input type="hidden" name="action" value="status">
+              <input type="hidden" name="id" value="<?= (int) $account['id'] ?>">
+              <input type="hidden" name="is_active" value="<?= $account['is_active'] ? 0 : 1 ?>">
+              <button class="button-compact <?= $account['is_active'] ? 'button-danger' : 'button-outline' ?>" type="submit">
+                <?= $account['is_active'] ? 'Deactivate' : 'Activate' ?></button>
+            </form>
+            <form method="post" class="account-action">
+              <label for="role-<?= (int) $account['id'] ?>">Change role</label>
+              <input type="hidden" name="csrf_token" value="<?= escape(csrf_token()) ?>">
+              <input type="hidden" name="action" value="role">
+              <input type="hidden" name="id" value="<?= (int) $account['id'] ?>">
+              <div class="action-controls">
+                <select id="role-<?= (int) $account['id'] ?>" name="role">
+                  <option value="HR" <?= $account['role'] === 'HR' ? 'selected' : '' ?>>HR</option>
+                  <option value="ADMIN" <?= $account['role'] === 'ADMIN' ? 'selected' : '' ?>>Administrator</option>
+                </select>
+                <button class="button-compact" type="submit">Save role</button>
+              </div>
+            </form>
+            <form method="post" class="account-action">
+              <label for="password-<?= (int) $account['id'] ?>">Reset password</label>
+              <input type="hidden" name="csrf_token" value="<?= escape(csrf_token()) ?>">
+              <input type="hidden" name="action" value="password">
+              <input type="hidden" name="id" value="<?= (int) $account['id'] ?>">
+              <div class="action-controls">
+                <input id="password-<?= (int) $account['id'] ?>" name="password" type="password"
+                  minlength="12" autocomplete="new-password" required>
+                <button class="button-compact" type="submit">Reset password</button>
+              </div>
+            </form>
+          </div>
+        <?php endif; ?>
+      </article>
     <?php endforeach; ?>
-  </tbody></table></div>
+  </div>
 </main></body></html>

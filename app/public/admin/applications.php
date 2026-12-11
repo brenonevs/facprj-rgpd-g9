@@ -67,10 +67,10 @@ header('Content-Type: text/html; charset=UTF-8');
 <!doctype html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manage applications | MEDICONNECT</title><link rel="stylesheet" href="/assets/style.css"></head>
+  <title>Manage applications | MEDICONNECT</title><link rel="stylesheet" href="/assets/style.css?v=2"></head>
 <body><main class="card dashboard">
   <p class="eyebrow">MEDICONNECT</p><h1>Manage applications</h1>
-  <p><a href="/admin/">Back to administration</a></p>
+  <nav aria-label="Administration"><a class="button-link button-link-secondary" href="/admin/">Back to administration</a></nav>
   <?php if ($error): ?><div class="notice error" role="alert"><?= escape($error) ?></div><?php endif; ?>
   <?php if ($notice): ?><div class="notice success" role="status"><?= escape($notice) ?></div><?php endif; ?>
   <div class="table-scroll"><table><thead><tr><th>ID</th><th>Submitted</th><th>Expires</th><th>Action</th></tr></thead><tbody>
@@ -79,7 +79,7 @@ header('Content-Type: text/html; charset=UTF-8');
         <td><?= escape($application['expires_at']) ?></td><td>
           <form method="post"><input type="hidden" name="csrf_token" value="<?= escape(csrf_token()) ?>">
             <input type="hidden" name="id" value="<?= (int) $application['id'] ?>">
-            <button type="submit" onclick="return confirm('Delete this application and its PDF?')">Delete</button>
+            <button class="button-compact button-danger" type="submit" onclick="return confirm('Delete this application and its PDF?')">Delete</button>
           </form></td></tr>
     <?php endforeach; ?>
   </tbody></table></div>

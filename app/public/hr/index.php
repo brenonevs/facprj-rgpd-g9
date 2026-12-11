@@ -39,14 +39,14 @@ try {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HR applications | MEDICONNECT</title>
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css?v=2">
 </head>
 <body>
   <main class="card dashboard">
     <p class="eyebrow">MEDICONNECT</p>
     <h1>Applications</h1>
     <p>Signed in as <?= escape($user['username']) ?> (HR)</p>
-    <nav><a href="/hr/export.php">Export CSV</a></nav>
+    <nav aria-label="HR actions"><a class="button-link" href="/hr/export.php">Export CSV</a></nav>
     <?php if (!$applications): ?>
       <p>No active applications were found.</p>
     <?php else: ?>
